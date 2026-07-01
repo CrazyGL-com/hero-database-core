@@ -1,0 +1,336 @@
+{
+  "name": "Database Core",
+  "slug": "database-core",
+  "version": 1,
+  "description": "A central 3D database core \u2014 a stack of slowly rotating cylindrical disks with glowing seams. Query pulses radiate across the floor and flash through the core's seams; configurable satellite shapes orbit around it. Built for data platforms, ORMs, and infrastructure landing pages.",
+  "dependencies": [
+    "three"
+  ],
+  "authorName": "@ybouane",
+  "authorUrl": "https://x.com/ybouane",
+  "tags": [
+    "3d",
+    "three",
+    "database",
+    "data-platform",
+    "infrastructure",
+    "developer",
+    "saas",
+    "pulse",
+    "pbr",
+    "premium"
+  ],
+  "category": "Technical",
+  "featured": true,
+  "poster": "/images/heroes/database-core.png",
+  "install": {
+    "package": "@crazygl/hero-database-core"
+  },
+  "config": {
+    "managedWidth": true,
+    "innerWidth": 1100,
+    "managedHeight": true,
+    "defaultHeight": 760,
+    "styleInheritance": "none",
+    "usesCanvas": true,
+    "usesWebGL": true,
+    "usesThree": true,
+    "pointerTracking": true,
+    "resizeTracking": true,
+    "interactive": true,
+    "supportsImages": false,
+    "supportsTransparency": true,
+    "supportsFontCustomization": true,
+    "interactivityModes": [
+      "pointer",
+      "none"
+    ],
+    "interactivity": "pointer"
+  },
+  "customizer": {
+    "sections": [
+      {
+        "label": "Content",
+        "fields": [
+          {
+            "id": "contentType",
+            "label": "Content Type",
+            "type": "select",
+            "default": "heading",
+            "options": [
+              {
+                "label": "Heading",
+                "value": "heading"
+              },
+              {
+                "label": "Two Columns",
+                "value": "two-columns"
+              },
+              {
+                "label": "Custom",
+                "value": "custom"
+              }
+            ]
+          },
+          {
+            "id": "heading",
+            "label": "Heading",
+            "type": "text",
+            "default": "The database, reimagined.",
+            "showWhen": {
+              "contentType": "heading"
+            }
+          },
+          {
+            "id": "subheading",
+            "label": "Subheading",
+            "type": "textarea",
+            "default": "A serverless Postgres core that scales the moment queries arrive \u2014 and stays quiet when they don't.",
+            "showWhen": {
+              "contentType": "heading"
+            }
+          },
+          {
+            "id": "ctaLabel",
+            "label": "CTA label",
+            "type": "text",
+            "default": "Start free",
+            "showWhen": {
+              "contentType": "heading"
+            }
+          },
+          {
+            "id": "onCTAClick",
+            "label": "CTA target",
+            "type": "text",
+            "default": "",
+            "showWhen": {
+              "contentType": "heading"
+            },
+            "description": "URL to navigate to when clicked. From code you can also pass a function \u2014 same prop name, type-detected at runtime."
+          },
+          {
+            "id": "column1",
+            "label": "Column 1",
+            "type": "node",
+            "default": "<h2>Data, where it lives.</h2><p>A live database core at the centre of every product surface.</p>",
+            "showWhen": {
+              "contentType": "two-columns"
+            }
+          },
+          {
+            "id": "column2",
+            "label": "Column 2",
+            "type": "node",
+            "default": "<h2>Built for scale.</h2><p>Pulse-by-pulse, the core shows what's happening \u2014 even when nothing is.</p>",
+            "showWhen": {
+              "contentType": "two-columns"
+            }
+          },
+          {
+            "id": "content",
+            "label": "Content",
+            "type": "node",
+            "default": "<h1>The database, reimagined.</h1>",
+            "showWhen": {
+              "contentType": "custom"
+            }
+          }
+        ]
+      },
+      {
+        "label": "Core",
+        "fields": [
+          {
+            "id": "diskCount",
+            "label": "Disk count",
+            "type": "slider",
+            "default": 4,
+            "min": 3,
+            "max": 12,
+            "step": 1,
+            "description": "Number of stacked cylindrical disks. 5-7 reads as a classic DB icon; 10+ feels tower-like."
+          },
+          {
+            "id": "diskColor",
+            "label": "Disk accent",
+            "type": "color",
+            "default": "#9aa6c2",
+            "description": "Body colour of the disks. Cool neutrals (slate, pewter) read most photographic."
+          },
+          {
+            "id": "seamColor",
+            "label": "Seam glow",
+            "type": "color",
+            "default": "#62f0ff",
+            "description": "Colour of the emissive seam between disks and of the pulse rings."
+          },
+          {
+            "id": "glowIntensity",
+            "label": "Glow intensity",
+            "type": "slider",
+            "default": 0.6,
+            "min": 0,
+            "max": 2.5,
+            "step": 0.05,
+            "description": "How bright the seam glow reads. 0.6-1.2 is the sweet spot; above 1.8 starts to blow out."
+          },
+          {
+            "id": "coreHeight",
+            "label": "Core height",
+            "type": "slider",
+            "default": 1.45,
+            "min": 0.5,
+            "max": 1.6,
+            "step": 0.05,
+            "description": "Overall vertical scale of the disk stack."
+          }
+        ]
+      },
+      {
+        "label": "Pulses",
+        "fields": [
+          {
+            "id": "pulseRate",
+            "label": "Pulse rate",
+            "type": "slider",
+            "default": 0.7,
+            "min": 0,
+            "max": 3,
+            "step": 0.05,
+            "unit": "/s",
+            "description": "Pulses per second. 0 disables; 0.5-1.2 looks like a steady production workload; 2+ reads as heavy traffic."
+          },
+          {
+            "id": "pulseStrength",
+            "label": "Pulse strength",
+            "type": "slider",
+            "default": 1.3,
+            "min": 0,
+            "max": 2,
+            "step": 0.05,
+            "description": "Brightness of the ring + seam flash."
+          },
+          {
+            "id": "pulseColor",
+            "label": "Pulse color",
+            "type": "color",
+            "default": "#62f0ff",
+            "description": "Defaults to the same hue as the seam glow; override if you want a query\u2192response contrast."
+          }
+        ]
+      },
+      {
+        "label": "Satellites",
+        "fields": [
+          {
+            "id": "satelliteCount",
+            "label": "Satellite count",
+            "type": "slider",
+            "default": 6,
+            "min": 0,
+            "max": 12,
+            "step": 1,
+            "description": "Small shapes orbiting the core \u2014 read as queries, indexes, replicas."
+          },
+          {
+            "id": "satelliteColor",
+            "label": "Satellite color",
+            "type": "color",
+            "default": "#ffffff",
+            "description": "Emissive tint of the orbiting shapes. White reads as 'incoming light'; coloured reads as 'labelled data type'."
+          },
+          {
+            "id": "satelliteOrbitRadius",
+            "label": "Orbit radius",
+            "type": "slider",
+            "default": 2.4,
+            "min": 0.8,
+            "max": 2.4,
+            "step": 0.05,
+            "description": "How far satellites orbit from the core. Below 1.0 they clip the disks."
+          }
+        ]
+      },
+      {
+        "label": "Motion",
+        "fields": [
+          {
+            "id": "autoRotate",
+            "label": "Auto-rotate core",
+            "type": "toggle",
+            "default": true
+          },
+          {
+            "id": "autoRotateSpeed",
+            "label": "Auto-rotate speed",
+            "type": "slider",
+            "default": 0.26,
+            "min": 0,
+            "max": 1.5,
+            "step": 0.02,
+            "unit": "rad/s",
+            "description": "Yaw rate of the core. 0.2-0.4 reads as ambient turning; above 0.8 starts to feel like a banner ad.",
+            "showWhen": {
+              "autoRotate": true
+            }
+          },
+          {
+            "id": "parallaxStrength",
+            "label": "Pointer parallax",
+            "type": "slider",
+            "default": 0.74,
+            "min": 0,
+            "max": 1,
+            "step": 0.02,
+            "description": "How much the camera tilts in response to pointer movement."
+          }
+        ]
+      },
+      {
+        "label": "Background",
+        "fields": [
+          {
+            "id": "transparentBackground",
+            "label": "Transparent background",
+            "type": "toggle",
+            "default": false
+          },
+          {
+            "id": "bgColor",
+            "label": "Background color",
+            "type": "color",
+            "default": "#070a12",
+            "showWhen": {
+              "transparentBackground": false
+            }
+          },
+          {
+            "id": "bgGradient",
+            "label": "Radial vignette",
+            "type": "color",
+            "default": "#0e1322",
+            "showWhen": {
+              "transparentBackground": false
+            },
+            "description": "Centre colour of the radial vignette that softens the floor. Set equal to the background colour to disable."
+          }
+        ]
+      },
+      {
+        "label": "Typography",
+        "fields": [
+          {
+            "id": "headingFontFamily",
+            "label": "Heading font",
+            "type": "font",
+            "default": "Inherit",
+            "showWhen": {
+              "contentType": "heading"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
