@@ -1,7 +1,7 @@
 {
 	"name": "@crazygl/hero-database-core",
-	"version": "0.1.0",
-	"description": "Database Core — a stack of rotating cylindrical disks at the centre of a calm studio, glowing at the seams as query pulses radiate across the floor. Built for data platforms, dev tools, and high-end SaaS landings.",
+	"version": "0.1.1",
+	"description": "Database Core — A central 3D database core — a stack of slowly rotating cylindrical disks with glowing seams. Query pulses radiate across the floor and flash through the core's seams; configurable satellite shapes orbit… A customizable CrazyGL animated hero section — WebGL, React, drop-in.",
 	"type": "module",
 	"main": "./dist/index.js",
 	"module": "./dist/index.js",
@@ -21,7 +21,7 @@
 		"LICENSE"
 	],
 	"dependencies": {
-		"@crazygl/core": "^0.1.0",
+		"@crazygl/core": "^0.1.1",
 		"three": "^0.184.0"
 	},
 	"peerDependencies": {
@@ -37,5 +37,33 @@
 	},
 	"publishConfig": {
 		"access": "public"
+	},
+	"keywords": [
+		"3d",
+		"three",
+		"database",
+		"data-platform",
+		"infrastructure",
+		"developer",
+		"saas",
+		"pulse",
+		"pbr",
+		"premium",
+		"database-core",
+		"crazygl",
+		"hero",
+		"hero-section",
+		"webgl",
+		"react",
+		"animation",
+		"ui",
+		"landing-page",
+		"interactive",
+		"frontend",
+		"component",
+		"canvas"
+	],
+	"bugs": {
+		"url": "https://github.com/crazygl-com/hero-database-core/issues"
 	}
 }
